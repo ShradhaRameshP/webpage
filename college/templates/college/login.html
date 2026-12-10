@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    {% extends 'college/base.html' %}
+ {% load static %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Login</title>
+
+</head>
+<body>
+    {% block body_block %}
+    <center><h2>Login</h2></center>
+    <center>{{msg}}</center>
+    <form name="login" method="POST" autocomplete="on">
+        <table align="center" border="1">
+            <tr>
+                <td>Mobile Number<font color="red">*</font></td>
+                <td>
+                    <input autofocus="on" type="number" name="txtmobilenumber" required placeholder="Enter Mobile number" />
+                </td>
+            </tr>
+            <tr>
+                <td>Password<font color="red">*</font></td>
+                <td>
+                    <input type="password" name="txtpassword" required placeholder="Enter Password">
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <input class="btn btn-success" type="submit" name="btnlogin" value="Login">
+                    <input class="btn btn-danger" type="reset" name="btnreset" value="Cancel">
+                </td>
+            </tr>
+        </table>
+    {% csrf_token %}     
+    </form>
+    {% endblock %}
+
+</body>
+</html>

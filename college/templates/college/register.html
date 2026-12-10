@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+	{% extends 'college/base.html' %}
+ {% load static %}
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Student Register</title>
+	{% include "designs/head.html" %}
+</head>
+<body>
+	{% include "designs/mid.html" %}
+	{% block body_block %}
+	
+<center><h2>Student Register</h2></center>
+<center>{{msg}}</center>
+<form name="frmregister" method="post" autocomplete="off" enctype="multipart/form-data">
+	<table align="center" border="1">
+		<tr>
+			<td>Student Name<span style="color:red">*</span></td>
+			<td>
+				<input class="form-control" type="text" autofocus="on" name="txtstudentname" required maxlength="100"
+				placeholder="Enter Student Name" pattern="[a-zA-Z ]{2,100}">
+			</td>
+		</tr>
+		<tr>
+			<td>Mobile Number<span style="color:red">*</span></td>
+			<td>
+				<input class="form-control" type="Mobile Number" name="txtmobilenumber" required maxlength="10"
+				placeholder="Enter Mobile Number" pattern="[6-9][0-9]{9}">
+			</td>
+		</tr>
+		<tr>
+			<td>Email ID<span style="color:red">*</span></td>
+			<td>
+				<input class="form-control" type="emailid" name="txtemailid" required maxlength="100"
+				placeholder="Enter Email ID">
+			</td>
+		</tr>
+		<tr>
+			<td>Course Joined<span style="color:red">*</span></td>
+			<td>
+				<select name="coursejoined" class="form-control" required>
+					<option value="">Select Course</option>
+					{% for cd in coursedata %}
+						<option value="{{cd.id}}">{{cd.coursename}}</option>
+					{% endfor %}
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<td>College Name<span style="color:red">*</span></td>
+			<td>
+			<select name="collegename" class="form-control" required>
+				<option value="">Select college name</option>
+				{% for cd in collegenamedata %}
+					<option value="{{cd.id}}">{{cd.collegename}}</option>
+				{% endfor %}	
+			</select>
+		</tr>
+		<tr>
+			<td>Student Photo<span style="color:red">*</span></td>
+			<td>
+				<input class="form-control"  type="file" name="studentphoto" required class="form-control">
+			</td>
+		</tr>
+
+		<tr>
+			<td>Password<span style="color:red">*</span></td>
+			<td>
+				<input class="form-control" type="password" name="txtpassword" required minlength="6"
+				placeholder="Enter Password">
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2" align="center">
+				<input class="btn btn-success" type="submit" name="btnsubmit" value="Register">
+				<input class="btn btn-danger" type="reset" name="btnreset" value="Reset">
+			</td>
+		</tr>
+	</table>
+	{% csrf_token %}
+</form>
+ {% endblock %}
+</body>
+</html>

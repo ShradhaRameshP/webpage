@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+	{% extends 'college/studentbase.html' %}
+ {% load static %}
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Search</title>
+</head>
+<body>
+	{% block body_block %}
+	<center>{{msg}}</center>
+	<center>
+		<form name="frmsearch" method="POST">
+			<input type="number" name="txtstudentid" required placeholder=
+			"Enter Student Id" autofocus="no" autocomplete="off">
+			<input type="submit" class="btn btn-info" href="adminhome" name="btnsearch" value="Search">
+			{% csrf_token %}
+		</form>
+		<table border="1" align="center">
+        <tr>
+            <th>Student ID</th>
+            <th>Student Name</th>
+            <th>Mobile Number</th>
+            <th>Email ID</th>
+            <th>Course Joined</th>  
+        </tr>
+{% for d in data %}
+<tr>
+	<td>{{d.id}}</td>
+	<td>{{d.studentname}}</td>
+	<td>{{d.mobilenumber}}</td>
+	<td>{{d.emailid}}</td>
+	<td>{{d.coursejoined}}</td>
+	<td>
+    		<form name="frm" method="POST">
+    			<input type="hidden" name="sid" value="{{d.id}}">
+    			<input type="submit" name="btndelete" value="Delete">
+    			{% csrf_token %}
+    		</form>
+    </td>
+</tr>
+{% endfor %}
+</table>
+</center>
+{% endblock %}
+</body>
+</html>
+
+		

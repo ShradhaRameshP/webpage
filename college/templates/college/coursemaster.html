@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Course Master</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+    <h3>Course Master</h3>
+    <center><h4>{{msg}}</h4></center>
+    <form name="Coursemaster" method="post">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-4 offset-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label><b>Course Name</b></label>
+                    <input class="form-control" type="text" name="coursename" required autofocus="on" placeholder="Enter course name" pattern="[a-zA-Z\s]{1,50}">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 offset-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label><b>Course Fees</b></label>
+                    <input class="form-control" type="number" name="coursefees" required placeholder="Enter course fees" pattern="[0-9]{1,7}">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 offset-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label><b>Course Duration(in months)</b></label>
+                    <input class="form-control" type="number" name="courseduration" required placeholder="Enter course duration" pattern="[0-9]{1,2}">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 offset-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label><b>Course Details</b></label>
+                    <textarea name="coursedetails" rows="5" required placeholder="Enter Course Details" class="form-control"></textarea>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <center>
+                        <input class="btn btn-success" type="submit" name="btnaddcourse" value="Add Course">
+                        <input type="reset" name="btnreset" value="Cancel" class="btn btn-warning">
+                    </center>
+                </div>
+            </div>
+        </div>
+        {% csrf_token %}
+    </form>
+</body>
+</html>
+               
